@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Awadhesh - Backend Developer | C++ Problem Solver | DSA Enthusiast. Computer Science Undergraduate at IIIT Sri City. Explore interactive 3D workstation, coding dashboards, and backend projects.">
+    <meta name="keywords" content="Awadhesh, Backend Developer, C++, DSA, Competitive Programming, IIIT Sri City, Portfolio, Software Engineer, LeetCode, CodeChef, NestJS">
+    <meta name="author" content="Awadhesh">
+    <title>Awadhesh | Backend Developer & C++ Problem Solver</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Developer Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js (WebGL Engine) for 3D workstation procedurals -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="loading">
+    
+    <!-- Ambient Holographic Particles -->
+    <canvas id="ambient-particles"></canvas>
+    
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-accent">&lt;</span>Awadhesh<span class="logo-accent"> /&gt;</span>
+            </a>
+            
+            <nav class="navbar">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">Terminal</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#dashboard" class="nav-link">CP Dashboard</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#education" class="nav-link">Edu & Certs</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="nav-action">
+                <a href="mailto:awadhesh.s24@iiits.in" class="btn btn-outline nav-btn">
+                    <i class="fa-regular fa-envelope"></i> Hire Me
+                </a>
+            </div>
+            
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content">
+        
+        <!-- 1. HERO SECTION (WITH WEBGL 3D WORKSPACE) -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-info" data-reveal="left">
+                    <div class="badge-container">
+                        <span class="neon-badge"><i class="fa-solid fa-server"></i> System.Ready()</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="gradient-text">Awadhesh</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        Backend Developer <span class="divider">|</span> C++ Problem Solver <span class="divider">|</span> DSA Enthusiast
+                    </h2>
+                    <p class="hero-description">
+                        Computer Science undergraduate at Indian Institute of Information Technology, Sri City. Passionate about building robust backend systems, solving complex algorithmic challenges, and engineering high-scale software architectures.
+                    </p>
+                    
+                    <div class="hero-ctas">
+                        <a href="https://github.com/Awadhesh8076" target="_blank" class="btn btn-primary" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/awadhesh-kumar-413196324/" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://leetcode.com/u/Awadhesh_coder/" target="_blank" class="btn btn-dark" rel="noopener noreferrer">
+                            <i class="fa-solid fa-code"></i> LeetCode
+                        </a>
+                        <a href="https://www.codechef.com/users/awadhseh" target="_blank" class="btn btn-dark" rel="noopener noreferrer">
+                            <i class="fa-solid fa-fire"></i> CodeChef
+                        </a>
+                    </div>
+                    
+                    <div class="quick-status">
+                        <span class="pulse-indicator"></span>
+                        <span class="status-text">Seeking Backend Internships • IIIT Sri City</span>
+                    </div>
+                </div>
+                
+                <!-- WebGL Workstation Container -->
+                <div class="hero-3d-wrapper" data-reveal="right">
+                    <div class="hologram-grid"></div>
+                    <div id="webgl-canvas-container" class="webgl-canvas-container">
+                        <!-- Canvas is generated via Three.js in app.js -->
+                    </div>
+                    <div class="canvas-instructions">
+                        <i class="fa-solid fa-arrow-pointer"></i> Drag to rotate environment • Hover components to interact
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-down-indicator" aria-label="Scroll Down">
+                <span class="mouse-icon">
+                    <span class="mouse-wheel"></span>
+                </span>
+                <span class="arrow-down"></span>
+            </a>
+        </section>
+
+        <!-- 2. ABOUT TERMINAL SECTION -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header" data-reveal="up">
+                    <span class="section-tag">&lt;Console /&gt;</span>
+                    <h2 class="section-title">Developer Console</h2>
+                    <p class="section-subtitle">Interact with my system database directly in real-time</p>
+                </div>
+                
+                <div class="terminal-wrapper" data-reveal="up">
+                    <!-- Terminal Top Bar -->
+                    <div class="terminal-bar">
+                        <div class="terminal-controls">
+                            <span class="dot close"></span>
+                            <span class="dot minimize"></span>
+                            <span class="dot expand"></span>
+                        </div>
+                        <div class="terminal-title">
+                            <i class="fa-solid fa-terminal"></i> awadhesh@iiits-node: ~/portfolio
+                        </div>
+                        <div class="terminal-actions">
+                            <span class="terminal-badge"><i class="fa-solid fa-network-wired"></i> bash</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Terminal Body Content -->
+                    <div class="terminal-body" id="terminal-screen">
+                        <div class="terminal-output">
+                            <p class="terminal-welcome-text">Awadhesh OS [Version 1.0.4]</p>
+                            <p class="terminal-welcome-sub">Type <span class="term-highlight">help</span> to list available operations.</p>
+                            <p class="terminal-line"><span class="term-prompt">guest@awadhesh:~$</span> <span class="typed-command" data-cmd="whoami"></span></p>
+                            <div class="term-result whoami-result hide">
+                                <p><span class="term-cyan">Name:</span> Awadhesh Kumar</p>
+                                <p><span class="term-cyan">Education:</span> B.Tech Computer Science and Engineering, IIIT Sri City</p>
+                                <p><span class="term-cyan">Mission:</span> Developing robust, high-performance backend systems and algorithmic problem solving.</p>
+                            </div>
+                            
+                            <p class="terminal-line next-line-1 hide"><span class="term-prompt">guest@awadhesh:~$</span> <span class="typed-command" data-cmd="focus"></span></p>
+                            <div class="term-result focus-result hide">
+                                <p><span class="term-cyan">Focus Areas:</span></p>
+                                <p>  • Scalable Software Systems & Distributed Backends</p>
+                                <p>  • Data Structures, Algorithms & Time Complexity Optimizations</p>
+                                <p>  • Performance Analysis & Low-Latency C++ Engine Foundations</p>
+                            </div>
+                            
+                            <p class="terminal-line next-line-2 hide"><span class="term-prompt">guest@awadhesh:~$</span> <span class="typed-command" data-cmd="stack"></span></p>
+                            <div class="term-result stack-result hide">
+                                <p><span class="term-cyan">Core Technologies:</span></p>
+                                <p>  • Languages : C | C++ | Java | JavaScript</p>
+                                <p>  • Backend   : NestJS | Node.js | REST APIs | JWT Auth | RBAC</p>
+                                <p>  • Database  : SQL | PostgreSQL | MySQL | DBMS Foundations</p>
+                                <p>  • Tools     : Git | GitHub | VS Code | Postman</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Input Line -->
+                        <div class="terminal-input-line hide" id="terminal-interactive-line">
+                            <span class="term-prompt">guest@awadhesh:~$</span>
+                            <input type="text" id="terminal-input" class="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                            <span class="terminal-caret"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-header" data-reveal="up">
+                    <span class="section-tag">&lt;Proficiencies /&gt;</span>
+                    <h2 class="section-title">Core Technology Stack</h2>
+                    <p class="section-subtitle">A balanced toolkit of systems languages, backend modules, databases, and problem solving</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <!-- Left: Interactive Categories list -->
+                    <div class="skills-categories" data-reveal="left">
+                        
+                        <!-- Languages -->
+                        <div class="skill-category-card">
+                            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Programming Languages</h3>
+                            <div class="skill-tags-group">
+                                <span class="skill-pill active-cyan">C</span>
+                                <span class="skill-pill active-cyan">C++</span>
+                                <span class="skill-pill active-cyan">Java</span>
+                                <span class="skill-pill active-cyan">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <!-- Backend & APIs -->
+                        <div class="skill-category-card">
+                            <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+                            <h3>Backend Core</h3>
+                            <div class="skill-tags-group">
+                                <span class="skill-pill active-blue">NestJS</span>
+                                <span class="skill-pill active-blue">Node.js</span>
+                                <span class="skill-pill active-blue">REST APIs</span>
+                                <span class="skill-pill active-blue">JWT Auth</span>
+                                <span class="skill-pill active-blue">RBAC</span>
+                            </div>
+                        </div>
+
+                        <!-- Database -->
+                        <div class="skill-category-card">
+                            <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                            <h3>Database & Storage</h3>
+                            <div class="skill-tags-group">
+                                <span class="skill-pill active-cyan">SQL</span>
+                                <span class="skill-pill active-cyan">PostgreSQL</span>
+                                <span class="skill-pill active-cyan">MySQL</span>
+                                <span class="skill-pill active-cyan">DBMS</span>
+                            </div>
+                        </div>
+
+                        <!-- Problem Solving & Tools -->
+                        <div class="skill-category-card">
+                            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h3>DSA & Dev Tools</h3>
+                            <div class="skill-tags-group">
+                                <span class="skill-pill active-blue">Algorithms</span>
+                                <span class="skill-pill active-blue">Data Structures</span>
+                                <span class="skill-pill active-blue">STL</span>
+                                <span class="skill-pill active-blue">Git</span>
+                                <span class="skill-pill active-blue">Postman</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: WebGL Spinning Orbit Container -->
+                    <div class="skills-orbit-wrapper" data-reveal="right">
+                        <div class="orbit-bg-glow"></div>
+                        <h4 class="orbit-title"><i class="fa-solid fa-globe"></i> Interactive DSA & Tech Sphere</h4>
+                        <div id="skills-orbit-canvas-container" class="skills-orbit-container">
+                            <!-- JS Orbit logic inserts interactive 3D particle sphere here -->
+                        </div>
+                        <div class="orbit-caption">
+                            Move mouse to rotate the tech skill orbit
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COMPETITIVE PROGRAMMING DASHBOARD -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="section-header" data-reveal="up">
+                    <span class="section-tag">&lt;Algorithms /&gt;</span>
+                    <h2 class="section-title">Competitive Programming Dashboard</h2>
+                    <p class="section-subtitle">Real-time stats from my problem solving journey</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- LeetCode Premium Card -->
+                    <div class="dashboard-card leetcode-card" data-reveal="left">
+                        <div class="card-header-stats">
+                            <span class="card-tag lc-tag"><i class="fa-solid fa-code"></i> LeetCode Profile</span>
+                            <a href="https://leetcode.com/u/Awadhesh_coder/" target="_blank" rel="noopener noreferrer" class="profile-link"><i class="fa-solid fa-up-right-from-square"></i></a>
+                        </div>
+                        <div class="card-body-stats">
+                            <div class="stat-progress-section">
+                                <div class="progress-ring-container">
+                                    <svg class="progress-ring" width="140" height="140">
+                                        <circle class="progress-ring-circle-bg" stroke="rgba(255, 161, 22, 0.1)" stroke-width="8" fill="transparent" r="58" cx="70" cy="70"/>
+                                        <circle id="lc-progress" class="progress-ring-circle" stroke="url(#lcGradient)" stroke-width="8" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" fill="transparent" r="58" cx="70" cy="70"/>
+                                        <!-- SVG Gradients -->
+                                        <defs>
+                                            <linearGradient id="lcGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#ffa116" />
+                                                <stop offset="100%" stop-color="#ff6a00" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="counter-num gradient-text-lc" data-target="55">0</span>
+                                        <span class="counter-label">Solved</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-details">
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-award"></i> Achievement</span>
+                                    <span class="detail-val">50 Days Badge</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-bolt"></i> Focus Tags</span>
+                                    <span class="detail-val">Trees, Graphs, DP</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-check"></i> Performance</span>
+                                    <span class="detail-val">C++ STL Optimized</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CodeChef Premium Card -->
+                    <div class="dashboard-card codechef-card" data-reveal="right">
+                        <div class="card-header-stats">
+                            <span class="card-tag cc-tag"><i class="fa-solid fa-fire"></i> CodeChef Profile</span>
+                            <a href="https://www.codechef.com/users/awadhseh" target="_blank" rel="noopener noreferrer" class="profile-link"><i class="fa-solid fa-up-right-from-square"></i></a>
+                        </div>
+                        <div class="card-body-stats">
+                            <div class="stat-progress-section">
+                                <div class="progress-ring-container">
+                                    <svg class="progress-ring" width="140" height="140">
+                                        <circle class="progress-ring-circle-bg" stroke="rgba(0, 242, 254, 0.1)" stroke-width="8" fill="transparent" r="58" cx="70" cy="70"/>
+                                        <circle id="cc-progress" class="progress-ring-circle" stroke="url(#ccGradient)" stroke-width="8" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" fill="transparent" r="58" cx="70" cy="70"/>
+                                        <defs>
+                                            <linearGradient id="ccGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#00f2fe" />
+                                                <stop offset="100%" stop-color="#4facfe" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="counter-num gradient-text" data-target="945">0</span>
+                                        <span class="counter-label">Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-details">
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-star"></i> Current Rank</span>
+                                    <span class="detail-val">1 Star (★☆☆☆☆)</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-arrow-trend-up"></i> Peak Rating</span>
+                                    <span class="detail-val">945 Points</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="detail-label"><i class="fa-solid fa-circle-nodes"></i> Specialization</span>
+                                    <span class="detail-val">Binary Search & Sorting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJECT SHOWCASE -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header" data-reveal="up">
+                    <span class="section-tag">&lt;Engineering /&gt;</span>
+                    <h2 class="section-title">Backend & Interactive Projects</h2>
+                    <p class="section-subtitle">Scalable server systems and visualization models</p>
+                </div>
+                
+                <div class="projects-grid">
+                    <!-- Project 1: TaskFlow Pro -->
+                    <div class="project-card" data-reveal="up">
+                        <div class="project-header">
+                            <div class="project-toolbar">
+                                <span class="p-dot close"></span>
+                                <span class="p-dot minimize"></span>
+                                <span class="p-dot expand"></span>
+                                <span class="project-file">taskflow-pro-api.js</span>
+                            </div>
+                            <div class="project-preview-visual taskflow-visual">
+                                <div class="visual-grid-bg"></div>
+                                <div class="floating-database-nodes">
+                                    <i class="fa-solid fa-server node-db"></i>
+                                    <span class="node-arrow"></span>
+                                    <i class="fa-solid fa-shield-halved node-auth"></i>
+                                    <span class="node-arrow"></span>
+                                    <i class="fa-solid fa-gears node-api"></i>
+                                </div>
+                                <div class="glowing-code-snippet">
+                                    <code>POST /auth/login HTTP/1.1</code>
+                                    <code>JWT Verified & Role checked</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-badge">Backend System</span>
+                            <h3>TaskFlow Pro</h3>
+                            <p class="project-description">
+                                A comprehensive task workflow management application featuring secure JWT authentication and role-based access controls. Built to handle task CRUD operations with filtering, task categorization, sorting, prioritization, and highly optimized database relations.
+                            </p>
+                            <div class="project-tech-tags">
+                                <span>NestJS</span>
+                                <span>PostgreSQL</span>
+                                <span>JavaScript</span>
+                                <span>JWT</span>
+                                <span>REST APIs</span>
+                                <span>RBAC</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Awadhesh8076/TaskFlow-Pro" target="_blank" rel="noopener noreferrer" class="btn btn-card btn-primary-glow">
+                                    <i class="fa-brands fa-github"></i> Repository Link
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2: Turing Machine Simulator -->
+                    <div class="project-card" data-reveal="up">
+                        <div class="project-header">
+                            <div class="project-toolbar">
+                                <span class="p-dot close"></span>
+                                <span class="p-dot minimize"></span>
+                                <span class="p-dot expand"></span>
+                                <span class="project-file">turing-simulator.html</span>
+                            </div>
+                            <div class="project-preview-visual turing-visual">
+                                <div class="visual-grid-bg"></div>
+                                <div class="turing-tape-animation">
+                                    <div class="tape-cell active-cell">q₀</div>
+                                    <div class="tape-cell">1</div>
+                                    <div class="tape-cell">0</div>
+                                    <div class="tape-cell">1</div>
+                                    <div class="tape-cell">B</div>
+                                </div>
+                                <div class="glowing-code-snippet">
+                                    <code>Transition: δ(q₀, 1) = (q₁, 0, R)</code>
+                                    <code>Visualizing finite automata...</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-badge">Theoretical Visualizer</span>
+                            <h3>Turing Machine Simulator</h3>
+                            <p class="project-description">
+                                An interactive Theory of Computation (TOC) simulator that visually models a standard Turing Machine. The simulator allows users to customize transition tables, watch live cell processing on the tape, track state registers, and step through complex algorithmic flows in real-time.
+                            </p>
+                            <div class="project-tech-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>TOC Logic</span>
+                                <span>Animation Engine</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Awadhesh-collab/TOC" target="_blank" rel="noopener noreferrer" class="btn btn-card btn-primary-glow">
+                                    <i class="fa-brands fa-github"></i> Repository Link
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. EDUCATION & CERTIFICATIONS SECTION -->
+        <section id="education" class="education-section">
+            <div class="container">
+                <div class="edu-certs-grid">
+                    
+                    <!-- Education Column -->
+                    <div class="education-column" data-reveal="left">
+                        <div class="section-header-timeline">
+                            <span class="section-tag">&lt;Academic /&gt;</span>
+                            <h2 class="section-title-sm">Education</h2>
+                        </div>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-header">
+                                    <span class="timeline-date">2024 – 2028</span>
+                                    <h4>B.Tech in Computer Science and Engineering</h4>
+                                </div>
+                                <div class="timeline-body-card">
+                                    <h5>Indian Institute of Information Technology, Sri City</h5>
+                                    <p>Focusing on Core Computer Science principles including Systems Programming, Advanced Data Structures, Algorithms, DBMS, and Object-Oriented Software Engineering.</p>
+                                    <div class="timeline-stats">
+                                        <span><i class="fa-solid fa-location-dot"></i> Sri City, Andhra Pradesh</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications Column -->
+                    <div class="certifications-column" data-reveal="right">
+                        <div class="section-header-timeline">
+                            <span class="section-tag">&lt;Credentials /&gt;</span>
+                            <h2 class="section-title-sm">Certifications</h2>
+                        </div>
+                        
+                        <div class="cert-wall">
+                            <div class="cert-card">
+                                <div class="cert-glowing-back"></div>
+                                <div class="cert-content">
+                                    <div class="cert-icon">
+                                        <i class="fa-solid fa-file-signature"></i>
+                                    </div>
+                                    <div class="cert-info-text">
+                                        <h4>Full Stack Web Development Bootcamp</h4>
+                                        <p>Comprehensive bootcamp intensive focused on building full stack architectures, server logic, web client integrations, databases, and authentication mechanics.</p>
+                                        <span class="cert-authority"><i class="fa-solid fa-ribbon"></i> Comprehensive Credentials Verified</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header" data-reveal="up">
+                    <span class="section-tag">&lt;Connect /&gt;</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Let's discuss databases, backend engineering, or DSA topics</p>
+                </div>
+                
+                <div class="contact-wrapper">
+                    <!-- Left Info Channels -->
+                    <div class="contact-channels" data-reveal="left">
+                        
+                        <!-- Email Card -->
+                        <div class="channel-card">
+                            <div class="channel-icon accent-glow-cyan">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h3>Direct Email</h3>
+                                <a href="mailto:awadhesh.s24@iiits.in" class="channel-link">awadhesh.s24@iiits.in</a>
+                            </div>
+                        </div>
+
+                        <!-- GitHub Card -->
+                        <div class="channel-card">
+                            <div class="channel-icon accent-glow-blue">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h3>GitHub Profile</h3>
+                                <a href="https://github.com/Awadhesh8076" target="_blank" rel="noopener noreferrer" class="channel-link">github.com/Awadhesh8076</a>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn Card -->
+                        <div class="channel-card">
+                            <div class="channel-icon accent-glow-cyan">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h3>LinkedIn Connection</h3>
+                                <a href="https://www.linkedin.com/in/awadhesh-kumar-413196324/" target="_blank" rel="noopener noreferrer" class="channel-link">linkedin.com/in/awadhesh-kumar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Contact Form Mockup/Connect Interface -->
+                    <div class="contact-form-wrapper" data-reveal="right">
+                        <div class="contact-header-shell">
+                            <span class="f-dot close"></span>
+                            <span class="f-dot minimize"></span>
+                            <span class="f-dot expand"></span>
+                            <span class="shell-text"><i class="fa-solid fa-paper-plane"></i> api-request-handler</span>
+                        </div>
+                        <form id="contact-form" class="contact-form" onsubmit="event.preventDefault(); alert('Message processing simulator: your details have been logged as an API packet!');">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="form-name">Sender Name</label>
+                                    <input type="text" id="form-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-email">Sender Email</label>
+                                    <input type="email" id="form-email" placeholder="recruiter@company.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                    <input type="text" id="form-subject" placeholder="Backend Internship Opportunity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Body Message</label>
+                                <textarea id="form-message" rows="5" placeholder="Hi Awadhesh, we are impressed with your 3D portfolio..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-submit-glow">
+                                <i class="fa-solid fa-terminal"></i> POST /send_message HTTP/1.1
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="copyright">
+                &copy; 2026 Awadhesh Kumar. Built using HTML5, CSS3, & Three.js WebGL.
+            </p>
+            <div class="footer-links">
+                <a href="https://github.com/Awadhesh8076" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/awadhesh-kumar-413196324/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://leetcode.com/u/Awadhesh_coder/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i></a>
+                <a href="https://www.codechef.com/users/awadhseh" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-fire"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Preloader Script -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">Initializing Systems WebGL Module...</div>
+        </div>
+    </div>
+    
+    <!-- Custom Engine Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
